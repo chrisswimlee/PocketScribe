@@ -21,6 +21,51 @@ extension LibraryItem {
     }
 }
 
+extension LibraryItem {
+    /// What to save for text coming back from the editor, which shows speakers by name:
+    /// the same text with those names as "Speaker 1" labels again (see `Speakers.unapply`).
+    public func storedSummary(forEdited text: String) -> String {
+        Speakers.unapply(text, names: speakerNames, suggestions: suggestedSpeakerNames)
+    }
+
+    /// Ticks and "sent to Reminders / Calendar" marks point at action items by position.
+    /// After the text changes, call this with the action lines from before, so each mark
+    /// follows its task to the task's new position and marks of removed tasks go away.
+    public mutating func remapActionMarks(from oldLines: [String]) {
+        let map = Self.actionIndexMap(from: oldLines, to: actionLines)
+        func moved(_ marks: Set<Int>) -> Set<Int> { Set(marks.compactMap { map[$0] }) }
+        checkedActions = moved(checkedActions)
+        sentToReminders = sentToReminders.map(moved)
+        sentToCalendar = sentToCalendar.map(moved)
+    }
+
+    /// Old position → new position for every task that is still there: tasks whose text is
+    /// unchanged are matched wherever they moved to, and when the number of tasks is the same,
+    /// the ones left over are taken to be reworded in place.
+    static func actionIndexMap(from old: [String], to new: [String]) -> [Int: Int] {
+        func key(_ s: String) -> String {
+            s.lowercased().split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        }
+        let newKeys = new.map(key)
+        var map: [Int: Int] = [:]
+        var taken = Set<Int>()
+        for (i, line) in old.enumerated() {
+            let k = key(line)
+            if let j = newKeys.indices.first(where: { !taken.contains($0) && newKeys[$0] == k }) {
+                map[i] = j
+                taken.insert(j)
+            }
+        }
+        if old.count == new.count {
+            for i in old.indices where map[i] == nil && !taken.contains(i) {
+                map[i] = i
+                taken.insert(i)
+            }
+        }
+        return map
+    }
+}
+
 /// One to-do from one note.
 public struct LibraryTask: Identifiable, Sendable, Equatable {
     public var id: String { "\(itemID.uuidString)-\(index)" }

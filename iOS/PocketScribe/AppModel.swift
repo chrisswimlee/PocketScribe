@@ -159,7 +159,7 @@ final class AppModel: ObservableObject {
 
     /// Moves an item to Recently Deleted, where it can be put back for 30 days.
     func delete(_ id: Recording.ID) {
-        if workingOn == id { cancelProcessing() }
+        if workingOn == id { requeueWhenStopped = id; cancelProcessing() }
         guard let i = recordings.firstIndex(where: { $0.id == id }) else { return }
         var r = recordings[i]
         path.removeAll { $0 == id }
@@ -250,10 +250,12 @@ final class AppModel: ObservableObject {
         }
         update(id) { r in
             if text != Self.editableText(r) {
+                let before = r.actionLines
                 if !r.isWritten, r.originalSummary == nil { r.originalSummary = r.summary }
-                r.summary = text
+                // Speaker names shown in the editor are saved as "Speaker 1" labels again.
+                r.summary = r.storedSummary(forEdited: text)
                 r.editedAt = Date()
-                self.dropStaleActionMarks(&r)
+                r.remapActionMarks(from: before)
             }
             if r.isWritten {
                 r.titleIsAutomatic = newTitle.isEmpty
@@ -278,19 +280,12 @@ final class AppModel: ObservableObject {
     func restoreOriginal(_ id: Recording.ID) {
         update(id) { r in
             guard let original = r.originalSummary else { return }
+            let before = r.actionLines
             r.summary = original
             r.originalSummary = nil
             r.editedAt = nil
-            self.dropStaleActionMarks(&r)
+            r.remapActionMarks(from: before)
         }
-    }
-
-    /// Ticks and sent marks point at action items by position; drop any past the end after an edit.
-    private func dropStaleActionMarks(_ r: inout Recording) {
-        let n = actionItems(of: r).count
-        r.checkedActions = r.checkedActions.filter { $0 < n }
-        r.sentToReminders = r.sentToReminders?.filter { $0 < n }
-        r.sentToCalendar = r.sentToCalendar?.filter { $0 < n }
     }
 
     /// True when rewriting would replace the user's own edits, so we ask first.
@@ -516,6 +511,7 @@ final class AppModel: ObservableObject {
         worker = Task { [weak self] in
             await self?.run(id)
             guard let self else { return }
+            if self.requeueWhenStopped == id { self.requeueWhenStopped = nil }
             self.workingOn = nil
             self.progress = nil
             self.processQueue()
@@ -534,6 +530,20 @@ final class AppModel: ObservableObject {
         guard backgroundTask != .invalid else { return }
         UIApplication.shared.endBackgroundTask(backgroundTask)
         backgroundTask = .invalid
+    }
+
+    /// Set when the item being worked on is deleted, which stops the job.
+    private var requeueWhenStopped: Recording.ID?
+
+    /// A job that stopped early. Stopped by the user or by an error, the item says so.
+    /// Stopped because the item was deleted, it isn't a failure: if the item has been put
+    /// back by the time the job winds down, it waits its turn again.
+    private func markStopped(_ id: Recording.ID, _ message: String) {
+        if requeueWhenStopped == id {
+            update(id) { $0.status = .queued; $0.errorMessage = nil }
+        } else {
+            update(id) { $0.status = .failed; $0.errorMessage = message }
+        }
     }
 
     private func setProgress(_ value: Double?, _ text: String, for id: Recording.ID? = nil) {
@@ -633,10 +643,9 @@ final class AppModel: ObservableObject {
                 }
             }
         } catch is CancellationError {
-            update(id) { $0.status = .failed; $0.errorMessage = "Cancelled." }
+            markStopped(id, "Cancelled.")
         } catch {
-            let message = Task.isCancelled ? "Cancelled." : error.localizedDescription
-            update(id) { $0.status = .failed; $0.errorMessage = message }
+            markStopped(id, Task.isCancelled ? "Cancelled." : error.localizedDescription)
         }
     }
 
@@ -683,10 +692,9 @@ final class AppModel: ObservableObject {
                 update(id) { $0.title = title }
             }
         } catch is CancellationError {
-            update(id) { $0.status = .failed; $0.errorMessage = "Cancelled." }
+            markStopped(id, "Cancelled.")
         } catch {
-            let message = Task.isCancelled ? "Cancelled." : error.localizedDescription
-            update(id) { $0.status = .failed; $0.errorMessage = message }
+            markStopped(id, Task.isCancelled ? "Cancelled." : error.localizedDescription)
         }
     }
 

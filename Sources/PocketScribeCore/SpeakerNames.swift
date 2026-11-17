@@ -130,6 +130,41 @@ extension Speakers {
         }.joined(separator: "\n")
     }
 
+    /// Undoes what `LibraryItem.displaySummary` does to a summary, for text coming back from the
+    /// editor: the user's speaker names, and guessed names on action item owners, go back to
+    /// "Speaker 1" labels. That way a later rename still reaches every line, and a guessed name
+    /// isn't made permanent by an unrelated edit. If the result wouldn't read exactly as the
+    /// user left it (two speakers with one name, say), the text is returned unchanged.
+    public static func unapply(_ text: String, names: [Int: String]?, suggestions: [Int: String]) -> String {
+        var out = text
+        var byName: [String: Int] = [:]
+        var shared = Set<String>()
+        for (n, raw) in names ?? [:] {
+            let name = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !name.isEmpty, name != defaultName(n) else { continue }
+            if byName[name] != nil { shared.insert(name) }
+            byName[name] = n
+        }
+        for name in shared { byName[name] = nil }
+        // Longest first, so "Maria Lopez" is replaced before "Maria".
+        for (name, n) in byName.sorted(by: { $0.key.count != $1.key.count ? $0.key.count > $1.key.count : $0.key < $1.key }) {
+            let pattern = #"(?<![\p{L}\p{N}])"# + NSRegularExpression.escapedPattern(for: name) + #"(?![\p{L}\p{N}])"#
+            out = out.replacingOccurrences(of: pattern, with: defaultName(n), options: .regularExpression)
+        }
+        let guessed = pending(suggestions, names: names)
+        if !guessed.isEmpty {
+            out = out.components(separatedBy: "\n").map { line -> String in
+                guard let box = ["- [ ] ", "- [x] ", "- [X] "].first(where: { line.hasPrefix($0) }) else { return line }
+                let rest = line.dropFirst(box.count)
+                guard let colon = rest.firstIndex(of: ":"),
+                      let n = guessed.first(where: { $0.value == rest[..<colon] })?.key else { return line }
+                return box + defaultName(n) + rest[colon...]
+            }.joined(separator: "\n")
+        }
+        let shown = apply(names, to: nameOwners(out, suggestions: suggestions, names: names))
+        return shown == text ? out : text
+    }
+
     // MARK: Matching
 
     private enum NamePatterns {

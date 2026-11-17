@@ -108,13 +108,14 @@ public struct Summarizer: Sendable {
         progress: (@Sendable (SummaryProgress) -> Void)?
     ) async throws -> String {
         let full = lines.joined(separator: "\n")
-        if full.count <= engine.maxChunkCharacters || depth >= 3 {
+        let limit = engine.maxChunkCharacters
+        let size = Self.cost(full)
+        if size <= limit {
             progress?(.combining)
-            let clipped = String(full.prefix(engine.maxChunkCharacters))
-            let raw = try await engine.complete(system: prompts.system, prompt: prompts.final(clipped, isNotes))
+            let raw = try await engine.complete(system: prompts.system, prompt: prompts.final(full, isNotes))
             return Self.tidy(raw)
         }
-        let chunks = Self.chunk(lines: lines, limit: engine.maxChunkCharacters, marker: isNotes ? nil : prompts.marker)
+        let chunks = Self.chunk(lines: lines, limit: limit, marker: isNotes ? nil : prompts.marker)
         var notes: [String] = []
         for (i, chunk) in chunks.enumerated() {
             progress?(.summarizingChunk(i + 1, of: chunks.count))
@@ -122,7 +123,16 @@ public struct Summarizer: Sendable {
                 system: prompts.system, prompt: prompts.chunk(chunk, i + 1, chunks.count))
             notes.append(n.trimmingCharacters(in: .whitespacesAndNewlines))
         }
-        let noteLines = notes.joined(separator: "\n\n").components(separatedBy: "\n")
+        let joined = notes.joined(separator: "\n\n")
+        // Notes that still don't fit and aren't getting shorter never will. Summarize what fits,
+        // and say so in the summary rather than dropping the rest quietly.
+        if Self.cost(joined) > limit, Self.cost(joined) * 10 >= size * 9 || depth >= 8 {
+            progress?(.combining)
+            let raw = try await engine.complete(
+                system: prompts.system, prompt: prompts.final(Self.clip(joined, toCost: limit), true))
+            return Self.cutNotice + "\n\n" + Self.tidy(raw)
+        }
+        let noteLines = joined.components(separatedBy: "\n")
         return try await reduce(lines: noteLines, isNotes: true, prompts: prompts, depth: depth + 1, progress: progress)
     }
 
@@ -218,7 +228,10 @@ public struct Summarizer: Sendable {
             .components(separatedBy: "\n")
             .map { line -> String in
                 let t = line.trimmingCharacters(in: .whitespaces)
-                guard t.hasPrefix("- ["), !t.hasPrefix("- [ ] "), !t.hasPrefix("- [x] ") else { return line }
+                guard t.hasPrefix("- ["), !t.hasPrefix("- [ ] "), !t.hasPrefix("- [x] "), !t.hasPrefix("- [X] ")
+                else { return line }
+                // A bullet that starts with a link ("- [Report](https://…) is out") is fine as it is.
+                if t.range(of: #"^- \[[^\[\]]+\]\("#, options: .regularExpression) != nil { return line }
                 // Leave "[mm:ss]" timestamp bullets alone.
                 if let c = t.dropFirst(3).first, c.isNumber { return line }
                 var body = String(t.dropFirst(2))
@@ -328,28 +341,67 @@ public struct Summarizer: Sendable {
         }
     }
 
-    /// Splits on line boundaries so no sentence is cut in half.
+    /// Shown at the top of a summary when the source was too long to read to the end.
+    static let cutNotice = "_This was too long to summarize in full, so the last part is missing from this summary._"
+
+    /// How much room text takes in a model's context, in Latin letters. `maxChunkCharacters`
+    /// assumes about four letters per token, which holds for English. Chinese, Japanese and
+    /// Korean come to about one token per character and Greek or Cyrillic to about two, so
+    /// those count four and two times. An estimate: it errs on the side of smaller chunks.
+    static func cost(_ s: some StringProtocol) -> Int {
+        var n = 0
+        for u in s.unicodeScalars { n += u.value >= 0x2E80 ? 4 : (u.value >= 0x0370 ? 2 : 1) }
+        return n
+    }
+
+    /// The start of `s` that fits in `limit` (see `cost`).
+    static func clip(_ s: String, toCost limit: Int) -> String {
+        split(s, cost: limit).first ?? ""
+    }
+
+    /// `s` cut into pieces that each fit in `limit`.
+    static func split(_ s: String, cost limit: Int) -> [String] {
+        var pieces: [String] = []
+        var current = ""
+        var size = 0
+        for ch in s {
+            let c = cost(String(ch))
+            if !current.isEmpty, size + c > limit {
+                pieces.append(current)
+                current = ""
+                size = 0
+            }
+            current.append(ch)
+            size += c
+        }
+        if !current.isEmpty { pieces.append(current) }
+        return pieces
+    }
+
+    /// Splits on line boundaries so no sentence is cut in half. `limit` is measured with `cost`.
     static func chunk(lines: [String], limit: Int, marker: ((String) -> Bool)? = nil) -> [String] {
         var chunks: [String] = []
         var current = ""
+        var size = 0
         var lastMarker: String?
         for line in lines {
-            if !current.isEmpty, current.count + line.count + 1 > limit {
+            let lineSize = cost(line)
+            if !current.isEmpty, size + lineSize + 1 > limit {
                 chunks.append(current)
                 // Continue mid-page: say which page we're on (unless this line starts a new one).
                 current = (lastMarker.map { m in marker?(line) == true ? "" : m }) ?? ""
+                size = cost(current)
             }
             if marker?(line) == true { lastMarker = line }
-            if line.count > limit {
+            if lineSize > limit {
                 // A single enormous line (e.g. no timings): hard-split it.
-                var rest = Substring(line)
-                while rest.count > limit {
-                    chunks.append(String(rest.prefix(limit)))
-                    rest = rest.dropFirst(limit)
-                }
-                current = String(rest)
+                var pieces = split(line, cost: limit)
+                current = pieces.popLast() ?? ""
+                size = cost(current)
+                chunks.append(contentsOf: pieces)
             } else {
                 current += current.isEmpty ? line : "\n" + line
+                size += lineSize + 1
             }
         }
         if !current.isEmpty { chunks.append(current) }

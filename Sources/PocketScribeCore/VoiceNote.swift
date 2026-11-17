@@ -60,9 +60,51 @@ extension Summarizer {
     }
 
     /// Cleans up a short dictation into a titled, typed, tagged note.
+    /// A memo too long for one request is cleaned up in parts: the first part also gives the
+    /// title, type and tags, and the rest continue the same note.
     public func voiceNote(from transcript: Transcript) async throws -> VoiceNote {
-        let raw = try await engine.complete(system: Self.noteSystem, prompt: Self.notePrompt(transcript.text))
-        return Self.parseNote(raw, fallbackText: transcript.text)
+        let limit = engine.maxChunkCharacters
+        if Self.cost(transcript.text) <= limit {
+            let raw = try await engine.complete(system: Self.noteSystem, prompt: Self.notePrompt(transcript.text))
+            return Self.parseNote(raw, fallbackText: transcript.text)
+        }
+        let sentences = transcript.segments.isEmpty ? [transcript.text] : transcript.segments.map(\.text)
+        let parts = Self.chunk(lines: sentences, limit: limit)
+        var note = VoiceNote(title: "", kind: .note, tags: [], body: "")
+        for (i, part) in parts.enumerated() {
+            try Task.checkCancellation()
+            if i == 0 {
+                let raw = try await engine.complete(system: Self.noteSystem, prompt: Self.notePrompt(part))
+                note = Self.parseNote(raw, fallbackText: part)
+            } else {
+                let raw = try await engine.complete(
+                    system: Self.noteSystem, prompt: Self.noteContinuationPrompt(part, index: i + 1, total: parts.count))
+                let body = Self.cleanNoteBody(raw, transcript: part)
+                note.body += "\n\n" + (body.isEmpty ? part : body)
+            }
+        }
+        return note
+    }
+
+    static func noteContinuationPrompt(_ transcript: String, index: Int, total: Int) -> String {
+        """
+        This is part \(index) of \(total) of one long voice memo. The earlier parts are already written up. \
+        Rewrite this part as the next section of the same note. Reply with only the cleaned-up text in \
+        Markdown: no title and no introduction. Use short paragraphs and bullet points for lists. Put every \
+        task the speaker actually mentions as a checkbox line starting with "- [ ] ". If no task is \
+        mentioned, write no checkbox lines.
+
+        Transcript:
+        \(transcript)
+        """
+    }
+
+    /// A model's note text with checkboxes and bullets normalized and made-up tasks dropped.
+    static func cleanNoteBody(_ raw: String, transcript: String) -> String {
+        let body = tidy(raw)
+            .replacingOccurrences(of: "- • ", with: "- ")
+            .replacingOccurrences(of: "\n• ", with: "\n- ")
+        return dropInventedTasks(body, transcript: transcript)
     }
 
     static func parseNote(_ raw: String, fallbackText: String) -> VoiceNote {
@@ -91,10 +133,7 @@ extension Summarizer {
                 bodyLines.append(line)
             }
         }
-        var body = tidy(bodyLines.joined(separator: "\n"))
-            .replacingOccurrences(of: "- • ", with: "- ")
-            .replacingOccurrences(of: "\n• ", with: "\n- ")
-        body = dropInventedTasks(body, transcript: fallbackText)
+        var body = cleanNoteBody(bodyLines.joined(separator: "\n"), transcript: fallbackText)
         if body.isEmpty { body = fallbackText }
         title = title.trimmingCharacters(in: CharacterSet(charactersIn: " \"'*#."))
         return VoiceNote(title: String(title.prefix(80)), kind: kind, tags: tags, body: body)
