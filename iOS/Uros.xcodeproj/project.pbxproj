@@ -1,0 +1,420 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		338FF97168AF07AC0AAD5961 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6760BAFE8E9AC4DDF60969AE /* AppModel.swift */; };
+		6FC325D62785821415022065 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F511EB9D99047DC76826E5DE /* Assets.xcassets */; };
+		76A02443CDD34924C6EE4D75 /* AddLinkSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0C94177BB7D04122CD9FC5C /* AddLinkSheet.swift */; };
+		770E808A9F0B36D3455F7BDA /* UrosCore in Frameworks */ = {isa = PBXBuildFile; productRef = BCA489D1C57E12958F718697 /* UrosCore */; };
+		7C5952CA6187869A90E97FA5 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A2054B453DD9D1A2AAABB512 /* PrivacyInfo.xcprivacy */; };
+		820A5991D6AAE8A109D3E628 /* DetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 216A9A3417FF02590E9E3381 /* DetailView.swift */; };
+		8222356AB5979C06016ACD10 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82283763E739D787938EFC0C /* RootView.swift */; };
+		A4A9C4372A4375A41FBE3AD0 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F1D923973E6A8DB245B9426 /* SettingsView.swift */; };
+		B1E2A79E9E7AB082BFC6B505 /* MarkdownUI in Frameworks */ = {isa = PBXBuildFile; productRef = 448B6FE4BA6BF7E0139C3039 /* MarkdownUI */; };
+		C43100615CAF590991A20376 /* UrosApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D70645F77442382A4AA8810F /* UrosApp.swift */; };
+		D1C8C3048709FA8F2A1CCBAC /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDC4590D0932B8A704313E3A /* LibraryView.swift */; };
+		E38062C509E6DBA76838CD71 /* Support.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1C0C87446694EDF0A2E6E6 /* Support.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0E1C0C87446694EDF0A2E6E6 /* Support.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Support.swift; sourceTree = "<group>"; };
+		216A9A3417FF02590E9E3381 /* DetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailView.swift; sourceTree = "<group>"; };
+		6760BAFE8E9AC4DDF60969AE /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		7F1D923973E6A8DB245B9426 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		82283763E739D787938EFC0C /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		A0CC04251B3D0612B4D0B6EC /* Uros.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Uros.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A2054B453DD9D1A2AAABB512 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		B0C94177BB7D04122CD9FC5C /* AddLinkSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddLinkSheet.swift; sourceTree = "<group>"; };
+		BDC4590D0932B8A704313E3A /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		D70645F77442382A4AA8810F /* UrosApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UrosApp.swift; sourceTree = "<group>"; };
+		EFA5A0692D8EAABAFD9AAA64 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		F4678E14F41D71EABC5D6708 /* localSummary */ = {isa = PBXFileReference; lastKnownFileType = folder; name = localSummary; path = ..; sourceTree = SOURCE_ROOT; };
+		F511EB9D99047DC76826E5DE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		30FB3232FD026C8B4263BA5A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				770E808A9F0B36D3455F7BDA /* UrosCore in Frameworks */,
+				B1E2A79E9E7AB082BFC6B505 /* MarkdownUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		39192E8F71A8F7DF7F3D8F64 /* localSummary */ = {
+			isa = PBXGroup;
+			children = (
+				EE525E7BA5315CA4D471889E /* Resources */,
+			);
+			name = localSummary;
+			path = ..;
+			sourceTree = "<group>";
+		};
+		530780863977EE46EF1EEDC8 /* Uros */ = {
+			isa = PBXGroup;
+			children = (
+				B0C94177BB7D04122CD9FC5C /* AddLinkSheet.swift */,
+				6760BAFE8E9AC4DDF60969AE /* AppModel.swift */,
+				F511EB9D99047DC76826E5DE /* Assets.xcassets */,
+				216A9A3417FF02590E9E3381 /* DetailView.swift */,
+				EFA5A0692D8EAABAFD9AAA64 /* Info.plist */,
+				BDC4590D0932B8A704313E3A /* LibraryView.swift */,
+				82283763E739D787938EFC0C /* RootView.swift */,
+				7F1D923973E6A8DB245B9426 /* SettingsView.swift */,
+				0E1C0C87446694EDF0A2E6E6 /* Support.swift */,
+				D70645F77442382A4AA8810F /* UrosApp.swift */,
+			);
+			path = Uros;
+			sourceTree = "<group>";
+		};
+		AAA799190CDFAE4EDF0D5726 = {
+			isa = PBXGroup;
+			children = (
+				39192E8F71A8F7DF7F3D8F64 /* localSummary */,
+				D561C061A5EFE97034FA5172 /* Packages */,
+				530780863977EE46EF1EEDC8 /* Uros */,
+				B7E5135B22B205560BC55BDD /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B7E5135B22B205560BC55BDD /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A0CC04251B3D0612B4D0B6EC /* Uros.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D561C061A5EFE97034FA5172 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				F4678E14F41D71EABC5D6708 /* localSummary */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		EE525E7BA5315CA4D471889E /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A2054B453DD9D1A2AAABB512 /* PrivacyInfo.xcprivacy */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2A797248F97E143C168FB551 /* Uros */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FE5479F52E68975BA4B74C29 /* Build configuration list for PBXNativeTarget "Uros" */;
+			buildPhases = (
+				C6B6AECBB4BBBA1FC7AC0FD1 /* Sources */,
+				4424DF2BF9FE65CFBD4AD923 /* Resources */,
+				30FB3232FD026C8B4263BA5A /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Uros;
+			packageProductDependencies = (
+				BCA489D1C57E12958F718697 /* UrosCore */,
+				448B6FE4BA6BF7E0139C3039 /* MarkdownUI */,
+			);
+			productName = Uros;
+			productReference = A0CC04251B3D0612B4D0B6EC /* Uros.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2D354753E08F05810F5E71A5 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					2A797248F97E143C168FB551 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 0F01A79BF67171186C389466 /* Build configuration list for PBXProject "Uros" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = AAA799190CDFAE4EDF0D5726;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				4967A540A34472DD47BD0498 /* XCRemoteSwiftPackageReference "swift-markdown-ui" */,
+				63AEC25B017AF961DE791D3D /* XCLocalSwiftPackageReference ".." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B7E5135B22B205560BC55BDD /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2A797248F97E143C168FB551 /* Uros */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4424DF2BF9FE65CFBD4AD923 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6FC325D62785821415022065 /* Assets.xcassets in Resources */,
+				7C5952CA6187869A90E97FA5 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C6B6AECBB4BBBA1FC7AC0FD1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				76A02443CDD34924C6EE4D75 /* AddLinkSheet.swift in Sources */,
+				338FF97168AF07AC0AAD5961 /* AppModel.swift in Sources */,
+				820A5991D6AAE8A109D3E628 /* DetailView.swift in Sources */,
+				D1C8C3048709FA8F2A1CCBAC /* LibraryView.swift in Sources */,
+				8222356AB5979C06016ACD10 /* RootView.swift in Sources */,
+				A4A9C4372A4375A41FBE3AD0 /* SettingsView.swift in Sources */,
+				E38062C509E6DBA76838CD71 /* Support.swift in Sources */,
+				C43100615CAF590991A20376 /* UrosApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0425131DA6E2733A1332BA9A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Uros/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.chrisswimlee.Uros;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		232B37AA8779E660AE1CF3A2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		2F79BD798AA084512B5B1378 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		CA6D4BF284E8C72B82A4CBD6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Uros/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.chrisswimlee.Uros;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0F01A79BF67171186C389466 /* Build configuration list for PBXProject "Uros" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				232B37AA8779E660AE1CF3A2 /* Debug */,
+				2F79BD798AA084512B5B1378 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FE5479F52E68975BA4B74C29 /* Build configuration list for PBXNativeTarget "Uros" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0425131DA6E2733A1332BA9A /* Debug */,
+				CA6D4BF284E8C72B82A4CBD6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		63AEC25B017AF961DE791D3D /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		4967A540A34472DD47BD0498 /* XCRemoteSwiftPackageReference "swift-markdown-ui" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/gonzalezreal/swift-markdown-ui";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.4.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		448B6FE4BA6BF7E0139C3039 /* MarkdownUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4967A540A34472DD47BD0498 /* XCRemoteSwiftPackageReference "swift-markdown-ui" */;
+			productName = MarkdownUI;
+		};
+		BCA489D1C57E12958F718697 /* UrosCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = UrosCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 2D354753E08F05810F5E71A5 /* Project object */;
+}

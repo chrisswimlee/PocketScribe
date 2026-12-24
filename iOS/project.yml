@@ -1,14 +1,14 @@
 # iOS app. Generate the Xcode project with:  cd iOS && xcodegen
-# The shared engine (transcription, summaries, library model) is the PocketScribeCore
+# The shared engine (transcription, summaries, library model) is the UrosCore
 # library in the Swift package one folder up, which the Mac app and CLI use too.
-name: PocketScribe
+name: Uros
 options:
   bundleIdPrefix: dev.chrisswimlee
   deploymentTarget:
     iOS: "26.0"
   createIntermediateGroups: true
 packages:
-  PocketScribe:
+  Uros:
     path: ..
   MarkdownUI:
     url: https://github.com/gonzalezreal/swift-markdown-ui
@@ -19,29 +19,29 @@ settings:
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
 targets:
-  PocketScribe:
+  Uros:
     type: application
     platform: iOS
     sources:
-      - path: PocketScribe
+      - path: Uros
       - path: ../Resources/PrivacyInfo.xcprivacy
         buildPhase: resources
     dependencies:
-      - package: PocketScribe
-        product: PocketScribeCore
+      - package: Uros
+        product: UrosCore
       - package: MarkdownUI
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: dev.chrisswimlee.PocketScribe
+        PRODUCT_BUNDLE_IDENTIFIER: dev.chrisswimlee.Uros
         TARGETED_DEVICE_FAMILY: "1,2"
         CODE_SIGN_STYLE: Automatic
         ENABLE_PREVIEWS: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
     info:
-      path: PocketScribe/Info.plist
+      path: Uros/Info.plist
       properties:
-        CFBundleDisplayName: Pocket Scribe
+        CFBundleDisplayName: Uros
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
@@ -56,18 +56,19 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-        NSMicrophoneUsageDescription: Pocket Scribe records your voice and meetings to transcribe them. Audio stays on this iPhone.
-        NSRemindersFullAccessUsageDescription: Pocket Scribe adds the action items you choose to Reminders.
-        NSCalendarsWriteOnlyAccessUsageDescription: Pocket Scribe adds the action items you choose to your calendar. It never reads your events.
-        NSLocalNetworkUsageDescription: Pocket Scribe can send transcripts to a Mac on your network running Ollama or LM Studio for summaries, if you set that up in Settings.
+        NSMicrophoneUsageDescription: Uros records your voice and meetings to transcribe them. Audio stays on this iPhone.
+        NSRemindersFullAccessUsageDescription: Uros adds the action items you choose to Reminders.
+        NSCalendarsFullAccessUsageDescription: Uros reads the calendar event you're in so it can title the note and use the guest names. It also adds the action items you choose.
+        NSCalendarsWriteOnlyAccessUsageDescription: Uros adds the action items you choose to your calendar.
+        NSLocalNetworkUsageDescription: Uros can send transcripts to a Mac on your network running Ollama or LM Studio for summaries, if you set that up in Settings.
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
         UIBackgroundModes:
           - audio
         ITSAppUsesNonExemptEncryption: false
         CFBundleURLTypes:
-          - CFBundleURLName: dev.chrisswimlee.PocketScribe
-            CFBundleURLSchemes: [pocketscribe]
+          - CFBundleURLName: dev.chrisswimlee.Uros
+            CFBundleURLSchemes: [uros]
         LSSupportsOpeningDocumentsInPlace: false
         CFBundleDocumentTypes:
           - CFBundleTypeName: Audio

@@ -2,12 +2,12 @@
 import PackageDescription
 
 let package = Package(
-    name: "PocketScribe",
+    name: "Uros",
     platforms: [.macOS(.v15), .iOS(.v17)],
     products: [
-        .library(name: "PocketScribeCore", targets: ["PocketScribeCore"]),
-        .executable(name: "pocketscribe", targets: ["pocketscribe"]),
-        .executable(name: "PocketScribeApp", targets: ["PocketScribeApp"]),
+        .library(name: "UrosCore", targets: ["UrosCore"]),
+        .executable(name: "uros", targets: ["uros"]),
+        .executable(name: "UrosApp", targets: ["UrosApp"]),
     ],
     dependencies: [
         // FluidAudio is the on-device speech engine that powers FluidVoice
@@ -18,23 +18,23 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "PocketScribeCore",
+            name: "UrosCore",
             dependencies: [.product(name: "FluidAudio", package: "FluidAudio")],
             swiftSettings: [.swiftLanguageMode(.v5)]
         ),
         .executableTarget(
-            name: "pocketscribe",
-            dependencies: ["PocketScribeCore"],
+            name: "uros",
+            dependencies: ["UrosCore"],
             swiftSettings: [.swiftLanguageMode(.v5)]
         ),
         .testTarget(
-            name: "PocketScribeCoreTests",
-            dependencies: ["PocketScribeCore"],
+            name: "UrosCoreTests",
+            dependencies: ["UrosCore"],
             swiftSettings: [.swiftLanguageMode(.v5)]
         ),
         .executableTarget(
-            name: "PocketScribeApp",
-            dependencies: ["PocketScribeCore", .product(name: "MarkdownUI", package: "swift-markdown-ui")],
+            name: "UrosApp",
+            dependencies: ["UrosCore", .product(name: "MarkdownUI", package: "swift-markdown-ui")],
             swiftSettings: [.swiftLanguageMode(.v5)]
         ),
     ]

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs><clipPath id="sq"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath><filter id="os" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000" flood-opacity=".3"/></filter></defs>
+<rect x="100" y="100" width="824" height="824" rx="185" fill="#4340C9" filter="url(#os)"/>
+<g clip-path="url(#sq)"><g transform="translate(100 100) scale(0.8046875)">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7472F5"/><stop offset="1" stop-color="#4340C9"/></linearGradient>
+<linearGradient id="nb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4E3FF"/></linearGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#0E0C45" flood-opacity=".4"/></filter>
+</defs>
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<path filter="url(#sh)" fill="url(#nb)" d="M512 884 C 470 800 380 680 316 580 C 280 524 284 458 330 404 L 404 226 C 410 212 420 204 436 204 H 588 C 604 204 614 212 620 226 L 694 404 C 740 458 744 524 708 580 C 644 680 554 800 512 884 Z"/>
+<g stroke="#4F4CD6" stroke-linecap="round" stroke-width="32"><path d="M412 452 V492"/><path d="M462 412 V532"/><path d="M512 372 V572"/><path d="M562 412 V532"/><path d="M612 452 V492"/></g>
+<path d="M512 640 V842" stroke="#4F4CD6" stroke-width="18" stroke-linecap="round"/>
+</g></g></svg>
